@@ -1,0 +1,6 @@
+.DS_Store
+*.jar
+jars/
+target/
+build/
+node_modules/

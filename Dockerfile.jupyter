@@ -1,0 +1,24 @@
+# Базира се на официјалниот Jupyter PySpark image
+FROM jupyter/pyspark-notebook:latest
+
+USER root
+
+# Системски зависности
+RUN apt-get update && \
+    apt-get install -y bash curl && \
+    apt-get clean && rm -rf /var/lib/apt/lists/*
+
+# Python пакети
+RUN pip install --no-cache-dir \
+    delta-spark \
+    boto3 \
+    matplotlib \
+    seaborn \
+    plotly \
+    lightgbm \
+    scikit-learn \
+    pandas \
+    pyarrow
+
+USER jovyan
+WORKDIR /home/jovyan/work
